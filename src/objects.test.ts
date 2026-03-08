@@ -14,9 +14,15 @@ import {
 import testQuestionData from "./data/questions.json";
 import backupQuestionData from "./data/questions.json";
 
+////////////////////////////////////////////
+// Setting up the test data
+
 const { BLANK_QUESTIONS, SIMPLE_QUESTIONS }: Record<string, Question[]> =
+    // Typecast the test data that we imported to be a record matching
+    //  strings to the question list
     testQuestionData as Record<string, Question[]>;
 
+// We have backup versions of the data to make sure all changes are immutable
 const {
     BLANK_QUESTIONS: BACKUP_BLANK_QUESTIONS,
     SIMPLE_QUESTIONS: BACKUP_SIMPLE_QUESTIONS,
@@ -25,6 +31,7 @@ const {
     Question[]
 >;
 
+// Unpack the list of simple questions into convenient constants
 const [ADDITION_QUESTION, LETTER_QUESTION, COLOR_QUESTION, SHAPE_QUESTION] =
     SIMPLE_QUESTIONS;
 const [
@@ -34,7 +41,13 @@ const [
     BACKUP_SHAPE_QUESTION,
 ] = BACKUP_SIMPLE_QUESTIONS;
 
+////////////////////////////////////////////
+// Actual tests
+
 describe("Testing the object functions", () => {
+    //////////////////////////////////
+    // makeBlankQuestion
+
     test("Testing the makeBlankQuestion function", () => {
         expect(
             makeBlankQuestion(1, "Question 1", "multiple_choice_question"),
@@ -51,6 +64,8 @@ describe("Testing the object functions", () => {
         ).toEqual(BLANK_QUESTIONS[2]);
     });
 
+    ///////////////////////////////////
+    // isCorrect
     test("Testing the isCorrect function", () => {
         expect(isCorrect(ADDITION_QUESTION, "4")).toEqual(true);
         expect(isCorrect(ADDITION_QUESTION, "2")).toEqual(false);
@@ -68,6 +83,8 @@ describe("Testing the object functions", () => {
         expect(isCorrect(SHAPE_QUESTION, "circle")).toEqual(true);
     });
 
+    ///////////////////////////////////
+    // isValid
     test("Testing the isValid function", () => {
         expect(isValid(ADDITION_QUESTION, "4")).toEqual(true);
         expect(isValid(ADDITION_QUESTION, "2")).toEqual(true);
@@ -89,6 +106,8 @@ describe("Testing the object functions", () => {
         expect(isValid(SHAPE_QUESTION, "rhombus")).toEqual(false);
     });
 
+    ///////////////////////////////////
+    // toShortForm
     test("Testing the toShortForm function", () => {
         expect(toShortForm(ADDITION_QUESTION)).toEqual("1: Addition");
         expect(toShortForm(LETTER_QUESTION)).toEqual("2: Letters");
@@ -97,6 +116,8 @@ describe("Testing the object functions", () => {
         expect(toShortForm(BLANK_QUESTIONS[1])).toEqual("47: My New Que");
     });
 
+    ///////////////////////////////////
+    // toMarkdown
     test("Testing the toMarkdown function", () => {
         expect(toMarkdown(ADDITION_QUESTION)).toEqual(`# Addition
 What is 2+2?`);
@@ -122,6 +143,8 @@ What shape can you make with one line?
         expect(BLANK_QUESTIONS).toEqual(BACKUP_BLANK_QUESTIONS);
     });
 
+    ///////////////////////////////////
+    // renameQuestion
     test("Testing the renameQuestion function", () => {
         expect(
             renameQuestion(ADDITION_QUESTION, "My Addition Question"),
@@ -149,6 +172,8 @@ What shape can you make with one line?
         });
     });
 
+    ///////////////////////////////////
+    // publishQuestion
     test("Testing the publishQuestion function", () => {
         expect(publishQuestion(ADDITION_QUESTION)).toEqual({
             id: 1,
@@ -182,6 +207,8 @@ What shape can you make with one line?
         });
     });
 
+    ///////////////////////////////////
+    // duplicateQuestion
     test("Testing the duplicateQuestion function", () => {
         expect(duplicateQuestion(9, ADDITION_QUESTION)).toEqual({
             id: 9,
@@ -193,8 +220,20 @@ What shape can you make with one line?
             points: 1,
             published: false,
         });
+        expect(duplicateQuestion(55, LETTER_QUESTION)).toEqual({
+            id: 55,
+            name: "Copy of Letters",
+            body: "What is the last letter of the English alphabet?",
+            type: "short_answer_question",
+            options: [],
+            expected: "Z",
+            points: 1,
+            published: false,
+        });
     });
 
+    ///////////////////////////////////
+    // addOption
     test("Testing the addOption function", () => {
         expect(addOption(SHAPE_QUESTION, "heptagon")).toEqual({
             id: 9,
@@ -218,6 +257,8 @@ What shape can you make with one line?
         });
     });
 
+    ///////////////////////////////////
+    // mergeQuestion
     test("Testing the mergeQuestion function", () => {
         expect(
             mergeQuestion(
