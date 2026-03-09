@@ -36,7 +36,7 @@ export function ChooseTeam(): React.JSX.Element {
                             Add{" "}
                             <Button
                                 onClick={() => {
-                                    chooseMember;
+                                    chooseMember(option);
                                 }}
                                 size="sm"
                             >
